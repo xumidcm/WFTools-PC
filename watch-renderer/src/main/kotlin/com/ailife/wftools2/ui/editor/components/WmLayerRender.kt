@@ -1641,7 +1641,8 @@ internal fun WmLayerRender(
                             val k = (tension / 100f) / 3f // 0..~0.33
                             pts2d.forEachIndexed { i, p ->
                                 if (i == 0) { path.moveTo(p.x, p.y); return@forEachIndexed }
-                                val p0 = pts2d[i - 2]
+                                // first segment has no point before p1: use p1 itself
+                                val p0 = pts2d[maxOf(i - 2, 0)]
                                 val p1 = pts2d[i - 1]
                                 val p3 = if (i + 1 < pts2d.size) pts2d[i + 1] else p
                                 val c1 = Offset(p1.x + (p.x - p0.x) * k, p1.y + (p.y - p0.y) * k)

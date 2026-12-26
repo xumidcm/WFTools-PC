@@ -1,0 +1,14 @@
+--- a/io/github/taoguan/luaj/compiler/codegen/StatProcessor.java
++++ b/io/github/taoguan/luaj/compiler/codegen/StatProcessor.java
+@@ -309,7 +309,11 @@
+                     // global var
+                     kRegs[i] = -1;
+                     if (fi.indexOfConstant(LuaString.valueOf(name)) > 0xFF) {
++                        // name constant doesn't fit an RK operand: load it into the
++                        // key register (upstream reserved the register but never
++                        // filled it, so SETTABUP wrote under a garbage key)
+                         kRegs[i] = fi.allocReg();
++                        fi.emitLoadK(node.getLastLine(), kRegs[i], LuaString.valueOf(name));
+                     }
+                 }
+             }
